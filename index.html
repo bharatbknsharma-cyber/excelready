@@ -97,6 +97,16 @@
     ]
   }
   </script>
+  <!-- PDF.js & Tesseract.js for Digital + Scanned PDF Support (100% Client-Side) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <!-- Deterministic Bank Reconciliation Engine -->
+  <script src="brs-engine.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
 
@@ -150,7 +160,7 @@
       <!-- Main 4-Tab Workspace Card -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/60 overflow-hidden">
         <!-- Tab Bar -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 bg-slate-50/80" role="tablist">
+        <div class="grid grid-cols-2 sm:grid-cols-5 border-b border-slate-200 bg-slate-50/80" role="tablist">
           <button type="button" data-tab="generate" class="tab-btn active-tab py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-brand-600 bg-white text-brand-700 flex items-center justify-center gap-1.5 transition">
             <span>⚡</span> <span>Formula Generator</span>
           </button>
@@ -162,6 +172,9 @@
           </button>
           <button type="button" data-tab="automation" class="tab-btn py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
             <span>🤖</span> <span>VBA &amp; Power Query</span>
+          </button>
+          <button type="button" data-tab="brs" class="tab-btn py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
+            <span>🏦</span> <span>Bank Recon (BRS)</span>
           </button>
         </div>
 
@@ -296,6 +309,64 @@
             </div>
           </div>
 
+
+          <!-- TAB 5: Bank Reconciliation Automation (Excel, CSV, Digital PDF & Scanned PDF) -->
+          <div id="panel-brs" class="tab-panel hidden">
+            <div class="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2">
+              <span class="font-bold">🔒 100% Deterministic &amp; Private:</span>
+              <span>Bank Reconciliation runs locally in your browser using exact arithmetic—no financial data is sent to any AI API or stored on a server. Supports <strong>.xlsx, .csv, digital .pdf, and scanned .pdf (OCR)</strong>.</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Bank Book Upload -->
+              <div class="border-2 border-dashed border-slate-300 hover:border-brand-500 rounded-xl p-4 bg-slate-50/70">
+                <p class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">1. Company Bank Book / Cash Book</p>
+                <p class="text-[11px] text-slate-500 mb-2">Upload .xlsx, .csv, or .pdf (Tally/Zoho export)</p>
+                <input type="file" id="brs-book-file" accept=".xlsx,.xls,.csv,.pdf" onchange="brsHandleUpload('book', event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-brand-600" />
+                <div id="brs-book-status" class="mt-2 text-xs text-slate-500"></div>
+                <div id="brs-book-map" class="hidden mt-3 grid grid-cols-2 gap-2 text-[11px]"></div>
+              </div>
+
+              <!-- Bank Statement Upload -->
+              <div class="border-2 border-dashed border-slate-300 hover:border-brand-500 rounded-xl p-4 bg-slate-50/70">
+                <p class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">2. Bank Statement</p>
+                <p class="text-[11px] text-slate-500 mb-2">Upload .xlsx, .csv, digital .pdf, or scanned .pdf</p>
+                <input type="file" id="brs-bank-file" accept=".xlsx,.xls,.csv,.pdf" onchange="brsHandleUpload('bank', event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-brand-600" />
+                <div id="brs-bank-status" class="mt-2 text-xs text-slate-500"></div>
+                <div id="brs-bank-map" class="hidden mt-3 grid grid-cols-2 gap-2 text-[11px]"></div>
+              </div>
+            </div>
+
+            <!-- PDF Verification Preview Notice -->
+            <div id="brs-preview-container" class="hidden mt-4"></div>
+
+            <!-- Reconciliation Controls -->
+            <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Opening Bal. Books (₹)</label>
+                <input type="number" id="brs-open-book" value="0" step="0.01" class="w-full text-sm rounded-lg border border-slate-300 px-3 py-1.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Opening Bal. Bank (₹)</label>
+                <input type="number" id="brs-open-bank" value="0" step="0.01" class="w-full text-sm rounded-lg border border-slate-300 px-3 py-1.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Date Tolerance</label>
+                <select id="brs-date-tol" class="w-full text-sm rounded-lg border border-slate-300 px-3 py-1.5 bg-white">
+                  <option value="1">1 Day</option>
+                  <option value="3" selected>3 Days</option>
+                  <option value="7">7 Days</option>
+                </select>
+              </div>
+              <button type="button" onclick="brsRunReconciliation()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-4 py-2 rounded-xl shadow-sm transition">
+                Run Reconciliation
+              </button>
+            </div>
+
+            <div id="brs-progress" class="hidden mt-3 text-xs font-semibold text-brand-700 bg-emerald-50 px-3 py-2 rounded-lg"></div>
+            <div id="brs-dashboard" class="hidden mt-5 space-y-5"></div>
+          </div>
+
           <!-- Shared Loading Skeleton -->
           <div id="loading-area" class="hidden mt-6 p-5 rounded-xl bg-slate-50 border border-slate-200 animate-pulse">
             <div class="h-4 bg-slate-200 rounded w-1/4 mb-3"></div>
@@ -338,7 +409,7 @@
               </ul>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-              <span class="text-2xl font-extrabold text-slate-900">₹499</span>
+              <span class="text-2xl font-extrabold text-slate-900">₹199</span>
               <a href="https://razorpay.me/your-link-gst2b" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
             </div>
           </div>
@@ -355,7 +426,7 @@
               </ul>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-              <span class="text-2xl font-extrabold text-slate-900">₹399</span>
+              <span class="text-2xl font-extrabold text-slate-900">₹299</span>
               <a href="https://razorpay.me/your-link-tds" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
             </div>
           </div>
@@ -372,7 +443,7 @@
               </ul>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-              <span class="text-2xl font-extrabold text-slate-900">₹599</span>
+              <span class="text-2xl font-extrabold text-slate-900">₹399</span>
               <a href="https://razorpay.me/your-link-bank" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
             </div>
           </div>
@@ -389,7 +460,7 @@
               </ul>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-              <span class="text-2xl font-extrabold text-slate-900">₹799</span>
+              <span class="text-2xl font-extrabold text-slate-900">₹499</span>
               <a href="https://razorpay.me/your-link-mis" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
             </div>
           </div>
@@ -474,7 +545,7 @@
       </p>
       <div class="mt-5 space-y-2.5">
         <a href="#templates" onclick="closeUpgradeModal()" class="block w-full text-center bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm py-3 rounded-xl transition">
-          Grab the Template Bundle (Starting ₹299)
+          Grab the Template Bundle (Starting ₹199)
         </a>
         <button type="button" onclick="closeUpgradeModal()" class="block w-full text-center bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm py-2.5 rounded-xl transition">
           Try Again Tomorrow
@@ -825,6 +896,189 @@
       container.innerHTML = html;
       container.classList.remove('hidden');
       container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+
+  <script>
+    // ==========================================
+    // 5. BANK RECONCILIATION UI CONTROLLER
+    // ==========================================
+    const brsState = {
+      book: null, // { headers, rows, mapping, sourceType, warnings }
+      bank: null,
+      result: null
+    };
+
+    const BRS_CATEGORIES = [
+      'Cheques issued but not presented',
+      'Cheques deposited but not cleared',
+      'Bank charges not recorded in books',
+      'Interest credited by bank',
+      'Direct bank debits',
+      'Direct bank credits',
+      'Timing differences',
+      'Duplicate entries',
+      'Amount mismatch',
+      'Date mismatch',
+      'Unknown exceptions'
+    ];
+
+    async function brsHandleUpload(type, event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById(`brs-${type}-status`);
+      const progEl = document.getElementById('brs-progress');
+      statusEl.innerHTML = `<span class="text-slate-600">Reading ${escapeHtml(file.name)}...</span>`;
+      progEl.classList.remove('hidden');
+      progEl.textContent = `Processing ${file.name}...`;
+
+      try {
+        let parsed;
+        if (file.name.toLowerCase().endsWith('.pdf')) {
+          parsed = await window.BRSEngine.parsePdf(file, (msg) => {
+            progEl.textContent = msg;
+          });
+        } else {
+          parsed = await window.BRSEngine.parseExcelOrCsv(file);
+        }
+
+        parsed.mapping = window.BRSEngine.autoMapColumns(parsed.headers, type);
+        brsState[type] = parsed;
+
+        const badge = parsed.isScanned ? '⚠️ Scanned PDF (OCR)' : parsed.sourceType === 'pdf-digital' ? '📄 Digital PDF' : '📊 Excel/CSV';
+        statusEl.innerHTML = `<span class="font-semibold text-brand-700">${badge}: ${parsed.rows.length} rows detected</span>` +
+          (parsed.warnings.length ? `<div class="mt-1 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded p-1.5">${escapeHtml(parsed.warnings.join(' '))}</div>` : '');
+
+        brsRenderMapper(type);
+        progEl.classList.add('hidden');
+      } catch (err) {
+        statusEl.innerHTML = `<span class="text-rose-600 font-semibold">${escapeHtml(err.message)}</span>`;
+        progEl.classList.add('hidden');
+      }
+    }
+
+    function brsRenderMapper(type) {
+      const box = document.getElementById(`brs-${type}-map`);
+      const data = brsState[type];
+      if (!data) return;
+      const fields = type === 'book'
+        ? [['date', 'Date'], ['narration', 'Narration'], ['debit', 'Debit'], ['credit', 'Credit'], ['amount', 'Amount'], ['ref', 'Ref/Cheque']]
+        : [['date', 'Date'], ['narration', 'Narration'], ['withdrawal', 'Withdrawal'], ['deposit', 'Deposit'], ['balance', 'Balance'], ['ref', 'UTR/Ref']];
+
+      const opts = (selected) => `<option value="-1">-- Ignore --</option>` +
+        data.headers.map((h, i) => `<option value="${i}" ${i === selected ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('');
+
+      box.innerHTML = fields.map(([key, label]) => `
+        <label class="block">
+          <span class="text-slate-600 font-medium">${label}</span>
+          <select onchange="brsState['${type}'].mapping['${key}']=parseInt(this.value,10)" class="mt-0.5 w-full border border-slate-300 rounded px-1.5 py-1 bg-white">
+            ${opts(data.mapping[key])}
+          </select>
+        </label>
+      `).join('');
+      box.classList.remove('hidden');
+    }
+
+    function brsRunReconciliation() {
+      if (!brsState.book || !brsState.bank) {
+        return showError('Please upload both Bank Book and Bank Statement files first.');
+      }
+      hideFeedback();
+      const bookTxns = window.BRSEngine.normalizeTransactions(brsState.book.rows, brsState.book.mapping, 'book');
+      const bankTxns = window.BRSEngine.normalizeTransactions(brsState.bank.rows, brsState.bank.mapping, 'bank');
+      const result = window.BRSEngine.reconcile(bookTxns, bankTxns, {
+        dateToleranceDays: parseInt(document.getElementById('brs-date-tol').value, 10),
+        openingBooks: parseFloat(document.getElementById('brs-open-book').value || 0),
+        openingBank: parseFloat(document.getElementById('brs-open-bank').value || 0)
+      });
+      brsState.result = result;
+      brsRenderDashboard(result);
+    }
+
+    function brsUpdateCategory(source, idx, newCat) {
+      if (!brsState.result) return;
+      if (source === 'book') brsState.result.unmatchedBook[idx].category = newCat;
+      else brsState.result.unmatchedBank[idx].category = newCat;
+    }
+
+    function brsConfirmCandidate(idx) {
+      const c = brsState.result.candidates[idx];
+      if (!c) return;
+      c.accepted = !c.accepted;
+      brsRenderDashboard(brsState.result);
+    }
+
+    function brsFmt(n) {
+      return '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function brsRenderDashboard(res) {
+      const s = res.summary;
+      const el = document.getElementById('brs-dashboard');
+      const catOptions = (cur) => BRS_CATEGORIES.map(c => `<option value="${escapeHtml(c)}" ${c === cur ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-900">Reconciliation Dashboard</h3>
+          <button type="button" onclick="window.BRSEngine.exportExcelReport(brsState.result)" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-brand-600 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+            ⬇️ Download 7-Sheet Excel BRS Report
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] text-slate-500">Book Txns</div><div class="text-lg font-extrabold text-slate-900">${s.totalBook}</div></div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] text-slate-500">Bank Txns</div><div class="text-lg font-extrabold text-slate-900">${s.totalBank}</div></div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[11px] text-brand-700">Matched</div><div class="text-lg font-extrabold text-brand-700">${s.matchedCount} (${s.reconPct}%)</div></div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-[11px] text-amber-800">Unmatched (B / S)</div><div class="text-lg font-extrabold text-amber-800">${s.unmatchedBookCount} / ${s.unmatchedBankCount}</div></div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="text-[11px] text-rose-700">Potential Dupes</div><div class="text-lg font-extrabold text-rose-700">${s.duplicateCount}</div></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-white border border-slate-200"><strong>Closing Bal (Books):</strong> <span class="font-mono font-bold">${brsFmt(s.closingBooks)}</span></div>
+          <div class="p-3 rounded-xl bg-white border border-slate-200"><strong>Closing Bal (Bank):</strong> <span class="font-mono font-bold">${brsFmt(s.closingBank)}</span></div>
+          <div class="p-3 rounded-xl ${Math.abs(s.variance) < 0.01 ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'} border"><strong>Difference (Bank − Books):</strong> <span class="font-mono font-bold">${brsFmt(s.variance)}</span></div>
+        </div>
+
+        ${res.candidates.length ? `
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">Ambiguous / 1-to-Many Candidates (Require Confirmation)</h4>
+          <div class="space-y-2">
+            ${res.candidates.map((c, i) => `
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-amber-200 rounded-lg px-3 py-2 text-xs">
+                <div><strong>${escapeHtml(c.type)}</strong> — Books: ${escapeHtml(c.books.map(b => b.id).join(', '))} ↔ Bank: ${escapeHtml(c.banks.map(x => x.id).join(', '))} (Diff: ${brsFmt(c.diffAmt)})</div>
+                <button type="button" onclick="brsConfirmCandidate(${i})" class="px-2.5 py-1 rounded font-semibold ${c.accepted ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-800'}">${c.accepted ? 'Confirmed ✓' : 'Confirm Match'}</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>` : ''}
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <div class="bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800">Unmatched Bank Book (${res.unmatchedBook.length})</div>
+            <div class="overflow-x-auto max-h-60">
+              <table class="min-w-full text-[11px] divide-y divide-slate-200">
+                <thead class="bg-slate-50"><tr><th class="p-2 text-left">Date</th><th class="p-2 text-left">Narration</th><th class="p-2 text-right">Amt</th><th class="p-2 text-left">Category</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${res.unmatchedBook.map((b, i) => `<tr><td class="p-2 whitespace-nowrap">${escapeHtml(b.dateStr)}</td><td class="p-2">${escapeHtml(b.narration.slice(0, 35))}</td><td class="p-2 text-right font-mono">${brsFmt(b.signed)}</td><td class="p-2"><select onchange="brsUpdateCategory('book',${i},this.value)" class="border rounded px-1 py-0.5 text-[10px]">${catOptions(b.category)}</select></td></tr>`).join('') || '<tr><td colspan="4" class="p-3 text-center text-slate-400">All matched!</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <div class="bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800">Unmatched Bank Statement (${res.unmatchedBank.length})</div>
+            <div class="overflow-x-auto max-h-60">
+              <table class="min-w-full text-[11px] divide-y divide-slate-200">
+                <thead class="bg-slate-50"><tr><th class="p-2 text-left">Date</th><th class="p-2 text-left">Narration</th><th class="p-2 text-right">Amt</th><th class="p-2 text-left">Category</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${res.unmatchedBank.map((t, i) => `<tr><td class="p-2 whitespace-nowrap">${escapeHtml(t.dateStr)}</td><td class="p-2">${escapeHtml(t.narration.slice(0, 35))}</td><td class="p-2 text-right font-mono">${brsFmt(t.signed)}</td><td class="p-2"><select onchange="brsUpdateCategory('bank',${i},this.value)" class="border rounded px-1 py-0.5 text-[10px]">${catOptions(t.category)}</select></td></tr>`).join('') || '<tr><td colspan="4" class="p-3 text-center text-slate-400">All matched!</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+      el.classList.remove('hidden');
     }
   </script>
 </body>
