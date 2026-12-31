@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel Ready by CA Ready | Free AI Excel Formula Generator for Indian CAs & SMEs</title>
+  <meta name="description" content="Privacy-first AI Excel Helper built for Chartered Accountants, finance teams, and SME owners in India. Generate GST reconciliation formulas, fix #N/A errors, inspect .xlsx files locally, and build VBA/Power Query code." />
+  <meta name="keywords" content="AI Excel formula generator India, GST 2B reconciliation formula, Excel helper for Chartered Accountants, fix #N/A XLOOKUP VLOOKUP, Power Query M code builder, VBA macro generator" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS (xlsx) via CDN for 100% client-side Excel parsing -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .code-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .code-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+
+  <!-- SEO Schema: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Excel Ready by CA Ready",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Privacy-first AI Excel Formula Generator, Debugger, Client-Side Sheet Inspector, and VBA/Power Query builder designed for Chartered Accountants and SME owners in India."
+  }
+  </script>
+
+  <!-- SEO Schema: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my client Excel file safe to inspect?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Excel Ready parses your .xlsx or .csv file 100% locally inside your web browser using SheetJS. Your full financial data never leaves your device; only column headers and 3 sample rows are sent to generate exact column-letter formulas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this work for Excel 2016 and Excel 365?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every generated formula includes a modern Excel 365 / Dynamic Array version as well as a compatible Legacy Fallback formula for Excel 2016 and Excel 2019."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can it fix #N/A in VLOOKUP and XLOOKUP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Paste your broken formula in the Formula Explainer & Debugger tab, select #N/A, and the AI diagnoses common issues like hidden spaces, text-vs-number mismatches, or missing ranges, then provides a corrected formula."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+          ER
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 text-lg leading-none block">Excel Ready</span>
+          <span class="text-[11px] font-medium text-slate-500 tracking-wide uppercase">by CA Ready</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#workspace" class="hover:text-brand-600 transition">AI Helper</a>
+        <a href="#templates" class="hover:text-brand-600 transition">Template Store</a>
+        <a href="#custom-automation" class="hover:text-brand-600 transition">Custom Automation</a>
+        <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span id="quota-badge" class="text-xs font-semibold bg-emerald-50 text-brand-700 border border-emerald-200 px-3 py-1.5 rounded-full">
+          5/5 Free Today
+        </span>
+        <a href="#templates" class="hidden sm:inline-flex items-center text-xs font-semibold bg-slate-900 text-white px-3.5 py-2 rounded-lg hover:bg-slate-800 transition">
+          Pro Templates
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Compact Hero + Interactive Workspace Above the Fold -->
+    <section id="workspace" class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-12">
+      <!-- Compact Heading & Privacy Badge -->
+      <div class="text-center mb-5">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          AI Excel Helper for <span class="text-brand-600">Indian CAs, Finance Teams &amp; SMEs</span>
+        </h1>
+        <div class="mt-2.5 inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-[13px] px-3.5 py-1.5 rounded-full shadow-sm">
+          <svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span><strong>Privacy-First:</strong> Your Excel file is parsed locally in your browser. Only column headers and 3 sample rows are ever used to write formulas—your financial data never leaves your device.</span>
+        </div>
+      </div>
+
+      <!-- Main 4-Tab Workspace Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/60 overflow-hidden">
+        <!-- Tab Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 bg-slate-50/80" role="tablist">
+          <button type="button" data-tab="generate" class="tab-btn active-tab py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-brand-600 bg-white text-brand-700 flex items-center justify-center gap-1.5 transition">
+            <span>⚡</span> <span>Formula Generator</span>
+          </button>
+          <button type="button" data-tab="explain" class="tab-btn py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
+            <span>🛠️</span> <span>Explainer &amp; Debugger</span>
+          </button>
+          <button type="button" data-tab="inspect" class="tab-btn py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
+            <span>📂</span> <span>Sheet Inspector</span>
+          </button>
+          <button type="button" data-tab="automation" class="tab-btn py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
+            <span>🤖</span> <span>VBA &amp; Power Query</span>
+          </button>
+        </div>
+
+        <!-- Tab Panels Container -->
+        <div class="p-5 sm:p-7">
+
+          <!-- TAB 1: Formula Generator -->
+          <div id="panel-generate" class="tab-panel">
+            <div class="mb-3 flex flex-wrap gap-2 items-center">
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Quick Try:</span>
+              <button type="button" onclick="fillQuickPrompt('GST 2B vs Purchase Register match on GSTIN and Invoice No allowing ±₹1 rounding difference')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-brand-700 hover:border-emerald-200 border border-slate-200 text-slate-700 px-3 py-1 rounded-full transition">
+                GST 2B vs Purchase Register match
+              </button>
+              <button type="button" onclick="fillQuickPrompt('Sum FY 2025-26 sales (1-Apr-2025 to 31-Mar-2026) from column C where Branch in column B is Jaipur')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-brand-700 hover:border-emerald-200 border border-slate-200 text-slate-700 px-3 py-1 rounded-full transition">
+                Sum FY 2025-26 sales for Jaipur
+              </button>
+              <button type="button" onclick="fillQuickPrompt('Calculate overdue ageing buckets (0-30, 31-60, 61-90, 90+ days) based on due date in column D vs today')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-brand-700 hover:border-emerald-200 border border-slate-200 text-slate-700 px-3 py-1 rounded-full transition">
+                Calculate overdue ageing buckets
+              </button>
+              <button type="button" onclick="fillQuickPrompt('Extract 10-character Indian PAN number from bank narration text in cell A2')" class="text-xs bg-slate-100 hover:bg-emerald-50 hover:text-brand-700 hover:border-emerald-200 border border-slate-200 text-slate-700 px-3 py-1 rounded-full transition">
+                Extract PAN from narration
+              </button>
+            </div>
+
+            <label for="gen-input" class="block text-sm font-semibold text-slate-800 mb-1.5">Describe what you want Excel to calculate</label>
+            <textarea id="gen-input" rows="3" placeholder="e.g., Lookup invoice amount from Sheet2 matching Party GSTIN in A2 and Invoice Number in B2, return 'Missing' if not found..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"></textarea>
+
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <label for="gen-version" class="text-xs font-semibold text-slate-600">Excel Version:</label>
+                <select id="gen-version" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none">
+                  <option value="Excel 365 / Dynamic Arrays">Excel 365 / Dynamic Arrays</option>
+                  <option value="Legacy Excel (2016/2019)">Legacy Excel (2016/2019)</option>
+                </select>
+              </div>
+              <button type="button" onclick="handleGenerate()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-6 py-2.5 rounded-xl shadow-sm transition">
+                <span>Generate Formula</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 2: Explainer & Debugger -->
+          <div id="panel-explain" class="tab-panel hidden">
+            <label for="exp-formula" class="block text-sm font-semibold text-slate-800 mb-1.5">Paste your complex or broken Excel formula</label>
+            <textarea id="exp-formula" rows="3" placeholder="e.g., =VLOOKUP(A2, Sheet2!A:D, 4, FALSE)" class="w-full font-mono text-sm rounded-xl border border-slate-300 px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"></textarea>
+
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <label for="exp-error" class="text-xs font-semibold text-slate-600">Error Seen:</label>
+                <select id="exp-error" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none">
+                  <option value="#N/A">#N/A</option>
+                  <option value="#VALUE!">#VALUE!</option>
+                  <option value="#REF!">#REF!</option>
+                  <option value="#NAME?">#NAME?</option>
+                  <option value="#DIV/0!">#DIV/0!</option>
+                  <option value="Wrong Output / No Error">Wrong Output / No Error</option>
+                </select>
+              </div>
+              <button type="button" onclick="handleExplain()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-6 py-2.5 rounded-xl shadow-sm transition">
+                <span>Explain &amp; Fix Formula</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 3: Sheet Inspector -->
+          <div id="panel-inspect" class="tab-panel hidden">
+            <div id="drop-zone" class="border-2 border-dashed border-slate-300 hover:border-brand-500 bg-slate-50/70 rounded-xl p-6 text-center transition cursor-pointer" onclick="document.getElementById('file-input').click()">
+              <input id="file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileSelect(event)" />
+              <div class="w-10 h-10 rounded-full bg-emerald-100 text-brand-700 flex items-center justify-center mx-auto mb-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              </div>
+              <p class="text-sm font-semibold text-slate-800">Drop your <span class="font-mono">.xlsx</span> or <span class="font-mono">.csv</span> file here, or click to browse</p>
+              <p class="text-xs text-slate-500 mt-1">Parsed 100% locally in your browser. We only read column headers &amp; 3 sample rows.</p>
+            </div>
+
+            <!-- Parsed Schema Preview -->
+            <div id="sheet-preview-box" class="hidden mt-4 border border-slate-200 rounded-xl overflow-hidden">
+              <div class="bg-slate-100 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200">
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span id="parsed-file-name">file.xlsx</span>
+                  <span class="text-slate-400">|</span>
+                  <select id="sheet-selector" onchange="renderSelectedSheet()" class="bg-white border border-slate-300 rounded px-2 py-0.5 text-xs font-medium"></select>
+                </div>
+                <button type="button" onclick="clearUploadedFile()" class="text-xs text-rose-600 hover:underline font-medium">Remove file</button>
+              </div>
+              <div class="overflow-x-auto max-h-44">
+                <table class="min-w-full text-xs text-left divide-y divide-slate-200">
+                  <thead id="preview-thead" class="bg-slate-50 font-mono text-slate-700"></thead>
+                  <tbody id="preview-tbody" class="divide-y divide-slate-100 text-slate-600"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label for="inspect-question" class="block text-sm font-semibold text-slate-800 mb-1.5">What do you want to calculate on this exact sheet?</label>
+              <textarea id="inspect-question" rows="2" placeholder="e.g., Add a column to flag duplicate invoice numbers, or calculate 18% GST and TDS 194C @ 2%..." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+            </div>
+
+            <div class="mt-3 flex justify-end">
+              <button type="button" onclick="handleInspect()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-6 py-2.5 rounded-xl shadow-sm transition">
+                <span>Generate Sheet-Specific Formula</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 4: VBA & Power Query Builder -->
+          <div id="panel-automation" class="tab-panel hidden">
+            <div class="flex items-center gap-3 mb-3">
+              <label class="inline-flex items-center gap-2 text-sm font-medium cursor-pointer bg-slate-100 px-3.5 py-2 rounded-lg border border-slate-200">
+                <input type="radio" name="codeType" value="VBA Macro" checked class="accent-brand-600" />
+                <span>VBA Macro</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-sm font-medium cursor-pointer bg-slate-100 px-3.5 py-2 rounded-lg border border-slate-200">
+                <input type="radio" name="codeType" value="Power Query (M Code)" class="accent-brand-600" />
+                <span>Power Query (M Code)</span>
+              </label>
+            </div>
+
+            <label for="auto-task" class="block text-sm font-semibold text-slate-800 mb-1.5">Describe the repetitive Excel task to automate</label>
+            <textarea id="auto-task" rows="3" placeholder="e.g., Merge all monthly Excel sheets inside one folder into a master table, OR clean extra spaces and convert text-formatted dates to DD-MM-YYYY..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-brand-500 outline-none transition"></textarea>
+
+            <div class="mt-4 flex flex-wrap justify-between items-center gap-3">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="document.getElementById('auto-task').value='Merge all monthly Excel sheets in one folder into a single consolidated table'" class="text-xs bg-slate-100 hover:bg-emerald-50 border border-slate-200 text-slate-700 px-2.5 py-1 rounded-full">Merge monthly sheets</button>
+                <button type="button" onclick="document.getElementById('auto-task').value='Clean extra spaces, non-breaking characters, and convert text-formatted dates to proper Excel dates'" class="text-xs bg-slate-100 hover:bg-emerald-50 border border-slate-200 text-slate-700 px-2.5 py-1 rounded-full">Clean spaces &amp; dates</button>
+              </div>
+              <button type="button" onclick="handleAutomation()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-6 py-2.5 rounded-xl shadow-sm transition">
+                <span>Build Automation Code</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Shared Loading Skeleton -->
+          <div id="loading-area" class="hidden mt-6 p-5 rounded-xl bg-slate-50 border border-slate-200 animate-pulse">
+            <div class="h-4 bg-slate-200 rounded w-1/4 mb-3"></div>
+            <div class="h-12 bg-slate-200 rounded-lg w-full mb-4"></div>
+            <div class="h-3 bg-slate-200 rounded w-3/4 mb-2"></div>
+            <div class="h-3 bg-slate-200 rounded w-1/2"></div>
+          </div>
+
+          <!-- Shared Error Banner -->
+          <div id="error-area" class="hidden mt-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2.5">
+            <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="error-message">Something went wrong.</span>
+          </div>
+
+          <!-- Shared Result Display Area -->
+          <div id="result-area" class="hidden mt-6 pt-6 border-t border-slate-200"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monetization Section 1: Ready-to-Use Excel Template Store -->
+    <section id="templates" class="bg-white border-t border-slate-200 py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-emerald-50 px-3 py-1 rounded-full">One-Time Purchase • Lifetime Updates</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Ready-to-Use Excel Template Store</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">Skip building formulas from scratch. Battle-tested, plug-and-play Excel workbooks built by CAs for Indian compliance &amp; MIS.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <span class="inline-block text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-3">BESTSELLER</span>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">GST 2B vs. Purchase Register Reconciliation Kit</h3>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Fuzzy GSTIN &amp; Invoice No. match</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Auto ±₹1 rounding tolerance</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Eligible / Blocked ITC summary</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-2xl font-extrabold text-slate-900">₹499</span>
+              <a href="https://razorpay.me/your-link-gst2b" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <span class="inline-block text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full mb-3">COMPLIANCE</span>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">TDS Deduction, Due Date &amp; Interest Calculator</h3>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Sec 194C, 194J, 194H, 194I, 194Q</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Auto 1% / 1.5% late interest math</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Quarterly Form 26Q prep sheet</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-2xl font-extrabold text-slate-900">₹399</span>
+              <a href="https://razorpay.me/your-link-tds" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <span class="inline-block text-[11px] font-bold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full mb-3">POWER QUERY</span>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">Automated Bank Statement Cleaner &amp; Categorizer</h3>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Auto-split Debit/Credit &amp; dates</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Keyword-based ledger tagging</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Ready for Tally import mapping</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-2xl font-extrabold text-slate-900">₹599</span>
+              <a href="https://razorpay.me/your-link-bank" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <span class="inline-block text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full mb-3">CFO DASHBOARD</span>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">SME Cash Flow &amp; Working Capital MIS Dashboard</h3>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> 12-month cash runway forecast</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Debtor &amp; Creditor ageing charts</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Board-ready printable summary</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-2xl font-extrabold text-slate-900">₹799</span>
+              <a href="https://razorpay.me/your-link-mis" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Monetization Section 2: Done-For-You Automation Banner -->
+    <section id="custom-automation" class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+      <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+        <div class="max-w-xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Productized Done-For-You Service</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-2 leading-snug">
+            Need this entire workflow automated for your CA firm or business?
+          </h2>
+          <p class="text-slate-300 text-sm mt-2">
+            Custom Excel, Power Query &amp; MIS setups starting at <strong class="text-white">₹5,000</strong>. Delivered in 3–5 business days with a walkthrough video.
+          </p>
+        </div>
+        <a href="https://wa.me/919999999999?text=Hi%20CA%20Ready%2C%20I%20want%20to%20automate%20an%20Excel%20workflow%20for%20my%20firm%2Fbusiness." target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl transition">
+          <span>Book on WhatsApp</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- SEO & Trust Footer / FAQ Accordion -->
+    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 text-center mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="group bg-white border border-slate-200 rounded-xl p-4">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer">
+            <span>Is my client Excel file safe to inspect?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+            Yes. Your <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">.xlsx</code> or <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">.csv</code> file is parsed 100% locally in your web browser using SheetJS. Only column headers and 3 sample rows are sent to our AI endpoint to write exact column-letter formulas—your full financial ledger never leaves your device.
+          </p>
+        </details>
+
+        <details class="group bg-white border border-slate-200 rounded-xl p-4">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer">
+            <span>Does this work for Excel 2016 and Excel 365?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+            Yes! Every formula output automatically includes both the modern Excel 365 Dynamic Array formula (e.g., <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">XLOOKUP</code>, <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">FILTER</code>) and a compatible Legacy Fallback formula for Excel 2016 and 2019 (e.g., <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">INDEX/MATCH</code>, <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">SUMIFS</code>).
+          </p>
+        </details>
+
+        <details class="group bg-white border border-slate-200 rounded-xl p-4">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer">
+            <span>Can it fix #N/A in VLOOKUP / XLOOKUP?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+            Absolutely. Open the <strong>Explainer &amp; Debugger</strong> tab, paste your formula, and choose <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">#N/A</code>. Excel Ready spots common Tally/GST export issues like trailing spaces, text-formatted numbers, or mismatched lookup arrays, and returns a clean fixed formula.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p class="font-semibold text-slate-700">Excel Ready by CA Ready</p>
+      <p class="mt-1">Built for Chartered Accountants, finance teams &amp; SME owners across India.</p>
+      <p class="mt-3 text-slate-400">© 2027 CA Ready. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Upgrade / Daily Limit Modal -->
+  <div id="upgrade-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Daily Free Limit Reached</span>
+        <button type="button" onclick="closeUpgradeModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">&times;</button>
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-900">You've used all 5 free AI generations today!</h3>
+      <p class="text-sm text-slate-600 mt-2">
+        Your free quota resets automatically tomorrow. Need to finish your audit or GST work right now?
+      </p>
+      <div class="mt-5 space-y-2.5">
+        <a href="#templates" onclick="closeUpgradeModal()" class="block w-full text-center bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm py-3 rounded-xl transition">
+          Grab the Template Bundle (Starting ₹299)
+        </a>
+        <button type="button" onclick="closeUpgradeModal()" class="block w-full text-center bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm py-2.5 rounded-xl transition">
+          Try Again Tomorrow
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    const DAILY_LIMIT = 5;
+    const STORAGE_KEY = 'excel_ready_quota_v1';
+
+    function getTodayKey() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function getQuotaState() {
+      const today = getTodayKey();
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        if (saved.date === today) return saved;
+      } catch (e) {}
+      return { date: today, used: 0 };
+    }
+
+    function updateQuotaUI() {
+      const state = getQuotaState();
+      const remaining = Math.max(0, DAILY_LIMIT - state.used);
+      const badge = document.getElementById('quota-badge');
+      badge.textContent = `${remaining}/${DAILY_LIMIT} Free Today`;
+      if (remaining === 0) {
+        badge.className = 'text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-full';
+      } else {
+        badge.className = 'text-xs font-semibold bg-emerald-50 text-brand-700 border border-emerald-200 px-3 py-1.5 rounded-full';
+      }
+    }
+
+    function checkAndConsumeQuota() {
+      const state = getQuotaState();
+      if (state.used >= DAILY_LIMIT) {
+        document.getElementById('upgrade-modal').classList.remove('hidden');
+        return false;
+      }
+      state.used += 1;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateQuotaUI();
+      return true;
+    }
+
+    function closeUpgradeModal() {
+      document.getElementById('upgrade-modal').classList.add('hidden');
+    }
+
+    updateQuotaUI();
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition';
+        });
+        btn.className = 'tab-btn active-tab py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-brand-600 bg-white text-brand-700 flex items-center justify-center gap-1.5 transition';
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${target}`).classList.remove('hidden');
+        hideFeedback();
+      });
+    });
+
+    function fillQuickPrompt(text) {
+      document.getElementById('gen-input').value = text;
+      document.getElementById('gen-input').focus();
+    }
+
+    let parsedWorkbook = null;
+    let activeSheetPayload = null;
+
+    function colIndexToLetter(index) {
+      let letter = '';
+      let temp = index;
+      while (temp >= 0) {
+        letter = String.fromCharCode((temp % 26) + 65) + letter;
+        temp = Math.floor(temp / 26) - 1;
+      }
+      return letter;
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      parseExcelFile(file);
+    }
+
+    const dropZone = document.getElementById('drop-zone');
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropZone.classList.add('border-brand-500', 'bg-emerald-50/40');
+      });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      dropZone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropZone.classList.remove('border-brand-500', 'bg-emerald-50/40');
+      });
+    });
+    dropZone.addEventListener('drop', e => {
+      const file = e.dataTransfer.files[0];
+      if (file) parseExcelFile(file);
+    });
+
+    function parseExcelFile(file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          parsedWorkbook = XLSX.read(data, { type: 'array' });
+
+          document.getElementById('parsed-file-name').textContent = file.name;
+          const selector = document.getElementById('sheet-selector');
+          selector.innerHTML = '';
+          parsedWorkbook.SheetNames.forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            selector.appendChild(opt);
+          });
+
+          document.getElementById('sheet-preview-box').classList.remove('hidden');
+          renderSelectedSheet();
+        } catch (err) {
+          showError('Could not read this file. Please upload a valid .xlsx, .xls, or .csv file.');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function renderSelectedSheet() {
+      if (!parsedWorkbook) return;
+      const sheetName = document.getElementById('sheet-selector').value;
+      const sheet = parsedWorkbook.Sheets[sheetName];
+      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+
+      if (!rows.length) {
+        showError('Selected sheet appears to be empty.');
+        return;
+      }
+
+      const headers = rows[0].slice(0, 20);
+      const sampleRows = rows.slice(1, 4).map(r => r.slice(0, headers.length));
+
+      const schema = headers.map((h, i) => ({
+        column: colIndexToLetter(i),
+        header: String(h || `Column_${colIndexToLetter(i)}`),
+        detectedType: typeof (sampleRows[0]?.[i]) === 'number' ? 'Number' : 'Text/Date'
+      }));
+
+      activeSheetPayload = { sheetName, schema, sampleRows };
+
+      const thead = document.getElementById('preview-thead');
+      const tbody = document.getElementById('preview-tbody');
+      thead.innerHTML = '<tr>' + schema.map(s => `<th class="px-3 py-2 border-r border-slate-200 whitespace-nowrap"><span class="text-brand-600 font-bold">${escapeHtml(s.column)}</span>: ${escapeHtml(s.header)}</th>`).join('') + '</tr>';
+      tbody.innerHTML = '<tr>' + schema.map(s => `<td class="px-3 py-1.5 border-r border-slate-100 text-[11px] text-slate-500">${escapeHtml(s.detectedType)} (Sample parsed)</td>`).join('') + '</tr>';
+    }
+
+    function clearUploadedFile() {
+      parsedWorkbook = null;
+      activeSheetPayload = null;
+      document.getElementById('file-input').value = '';
+      document.getElementById('sheet-preview-box').classList.add('hidden');
+    }
+
+    function hideFeedback() {
+      document.getElementById('loading-area').classList.add('hidden');
+      document.getElementById('error-area').classList.add('hidden');
+      document.getElementById('result-area').classList.add('hidden');
+    }
+
+    function showError(msg) {
+      document.getElementById('loading-area').classList.add('hidden');
+      document.getElementById('result-area').classList.add('hidden');
+      document.getElementById('error-message').textContent = msg;
+      document.getElementById('error-area').classList.remove('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('bg-emerald-600', 'text-white');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('bg-emerald-600', 'text-white');
+        }, 1800);
+      });
+    }
+
+    async function callExcelAI(mode, payload) {
+      if (!checkAndConsumeQuota()) return;
+
+      hideFeedback();
+      document.getElementById('loading-area').classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/excel-ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode, payload })
+        });
+        const json = await res.json();
+
+        document.getElementById('loading-area').classList.add('hidden');
+
+        if (!res.ok || !json.success) {
+          showError(json.error || 'Could not generate a response. Please try again.');
+          return;
+        }
+
+        renderResult(mode, json.data);
+      } catch (err) {
+        showError('Network error. Please verify your internet connection or Vercel deployment.');
+      }
+    }
+
+    function handleGenerate() {
+      const description = document.getElementById('gen-input').value.trim();
+      const excelVersion = document.getElementById('gen-version').value;
+      if (!description) return showError('Please describe the Excel formula you need.');
+      callExcelAI('generate', { description, excelVersion });
+    }
+
+    function handleExplain() {
+      const formula = document.getElementById('exp-formula').value.trim();
+      const errorType = document.getElementById('exp-error').value;
+      if (!formula) return showError('Please paste an Excel formula to explain or debug.');
+      callExcelAI('explain', { formula, errorType });
+    }
+
+    function handleInspect() {
+      const question = document.getElementById('inspect-question').value.trim();
+      if (!activeSheetPayload) return showError('Please upload an .xlsx or .csv file first.');
+      if (!question) return showError('Please tell us what you want to calculate on this sheet.');
+      callExcelAI('inspect', { ...activeSheetPayload, question });
+    }
+
+    function handleAutomation() {
+      const codeType = document.querySelector('input[name="codeType"]:checked').value;
+      const taskDescription = document.getElementById('auto-task').value.trim();
+      if (!taskDescription) return showError('Please describe the repetitive task to automate.');
+      callExcelAI('automation', { codeType, taskDescription });
+    }
+
+    function renderResult(mode, data) {
+      const container = document.getElementById('result-area');
+      let html = '';
+
+      if (mode === 'generate' || mode === 'inspect') {
+        const encodedPrimary = encodeURIComponent(data.formula || '');
+        const encodedLegacy = encodeURIComponent(data.legacyFallback || '');
+
+        html = `
+          <div class="space-y-4">
+            ${data.targetColumnHint ? `<div class="text-xs font-semibold text-brand-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg">📍 ${escapeHtml(data.targetColumnHint)}</div>` : ''}
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Recommended Formula</span>
+                <button type="button" onclick="copyText(decodeURIComponent('${encodedPrimary}'), this)" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-3 py-1 rounded-md transition">Copy Formula</button>
+              </div>
+              <pre class="code-scroll overflow-x-auto bg-slate-900 text-emerald-300 font-mono text-sm p-4 rounded-xl">${escapeHtml(data.formula)}</pre>
+            </div>
+
+            ${data.legacyFallback ? `
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Legacy Fallback (Excel 2016/2019)</span>
+                <button type="button" onclick="copyText(decodeURIComponent('${encodedLegacy}'), this)" class="text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-1 rounded-md transition">Copy Fallback</button>
+              </div>
+              <pre class="code-scroll overflow-x-auto bg-slate-100 text-slate-800 border border-slate-200 font-mono text-xs p-3.5 rounded-xl">${escapeHtml(data.legacyFallback)}</pre>
+            </div>` : ''}
+
+            ${Array.isArray(data.explanation) ? `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">How it works</h4>
+              <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-700">
+                ${data.explanation.map(step => `<li>${escapeHtml(step)}</li>`).join('')}
+              </ol>
+            </div>` : ''}
+
+            ${data.testTip ? `<div class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2.5"><strong>Test Tip:</strong> ${escapeHtml(data.testTip)}</div>` : ''}
+          </div>
+        `;
+      } else if (mode === 'explain') {
+        const encodedFix = encodeURIComponent(data.correctedFormula || '');
+        html = `
+          <div class="space-y-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Plain English Summary</h4>
+              <p class="text-sm text-slate-800">${escapeHtml(data.summary)}</p>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-rose-700 mb-1">Likely Root Cause</h4>
+              <p class="text-sm text-rose-900">${escapeHtml(data.rootCause)}</p>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Corrected Formula</span>
+                <button type="button" onclick="copyText(decodeURIComponent('${encodedFix}'), this)" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-3 py-1 rounded-md transition">Copy Fixed Formula</button>
+              </div>
+              <pre class="code-scroll overflow-x-auto bg-slate-900 text-emerald-300 font-mono text-sm p-4 rounded-xl">${escapeHtml(data.correctedFormula)}</pre>
+            </div>
+            <div class="text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2.5">
+              <strong>How to prevent this:</strong> ${escapeHtml(data.prevention)}
+            </div>
+          </div>
+        `;
+      } else if (mode === 'automation') {
+        const encodedCode = encodeURIComponent(data.code || '');
+        html = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(data.title || 'Generated Code')}</h4>
+              <button type="button" onclick="copyText(decodeURIComponent('${encodedCode}'), this)" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-3 py-1.5 rounded-md transition">Copy Code</button>
+            </div>
+            <pre class="code-scroll overflow-x-auto max-h-80 bg-slate-900 text-emerald-300 font-mono text-xs leading-relaxed p-4 rounded-xl">${escapeHtml(data.code)}</pre>
+            ${Array.isArray(data.steps) ? `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Where to paste this in Excel</h4>
+              <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-700">
+                ${data.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+              </ol>
+            </div>` : ''}
+            ${data.warning ? `<div class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2.5"><strong>Safety Tip:</strong> ${escapeHtml(data.warning)}</div>` : ''}
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      container.classList.remove('hidden');
+      container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+</body>
+</html>
