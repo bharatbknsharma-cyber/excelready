@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Excel Ready by CA Ready | Free AI Excel Formula Generator for Indian CAs & SMEs</title>
-  <meta name="description" content="Privacy-first AI Excel Helper built for Chartered Accountants, finance teams, and SME owners in India. Generate GST reconciliation formulas, fix #N/A errors, inspect .xlsx files locally, and build VBA/Power Query code." />
-  <meta name="keywords" content="AI Excel formula generator India, GST 2B reconciliation formula, Excel helper for Chartered Accountants, fix #N/A XLOOKUP VLOOKUP, Power Query M code builder, VBA macro generator" />
+  <title>Excel Ready | Finance &amp; Accounting Automation Platform</title>
+  <meta name="description" content="Automate Finance. Simplify Accounting. Save Hours. Practical reconciliation, accounting checks, and financial reporting tools designed for Indian CA firms, accountants, SMEs, and corporate finance teams." />
+  <meta name="keywords" content="finance automation India, accounting automation platform, bank reconciliation software India, BRS automation Excel PDF, GST reconciliation, CA firm automation tools" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -52,7 +52,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Excel Ready by CA Ready",
+    "name": "Excel Ready",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web Browser",
     "offers": {
@@ -60,7 +60,7 @@
       "price": "0",
       "priceCurrency": "INR"
     },
-    "description": "Privacy-first AI Excel Formula Generator, Debugger, Client-Side Sheet Inspector, and VBA/Power Query builder designed for Chartered Accountants and SME owners in India."
+    "description": "Finance & Accounting Automation Platform for Indian CA firms, accountants, SMEs, and corporate finance teams. Automate Finance. Simplify Accounting. Save Hours."
   }
   </script>
 
@@ -72,31 +72,24 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Is my client Excel file safe to inspect?",
+        "name": "Is my client financial data safe in Bank Reconciliation?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Excel Ready parses your .xlsx or .csv file 100% locally inside your web browser using SheetJS. Your full financial data never leaves your device; only column headers and 3 sample rows are sent to generate exact column-letter formulas."
+          "text": "Yes. Bank Reconciliation runs locally in your browser using deterministic arithmetic. Uploaded Excel, CSV, and PDF files are not sent to any third-party AI API or stored on a server."
         }
       },
       {
         "@type": "Question",
-        "name": "Does this work for Excel 2016 and Excel 365?",
+        "name": "Which Indian bank statement formats are supported?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Every generated formula includes a modern Excel 365 / Dynamic Array version as well as a compatible Legacy Fallback formula for Excel 2016 and Excel 2019."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can it fix #N/A in VLOOKUP and XLOOKUP?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Paste your broken formula in the Formula Explainer & Debugger tab, select #N/A, and the AI diagnoses common issues like hidden spaces, text-vs-number mismatches, or missing ranges, then provides a corrected formula."
+          "text": "Excel Ready supports Excel, CSV, digital PDF, and scanned PDF (OCR) statements across HDFC, ICICI, SBI, Axis Bank, Kotak, and generic Indian bank statement layouts with manual column mapping and running-balance validation."
         }
       }
     ]
   }
   </script>
+
   <!-- PDF.js & Tesseract.js for Digital + Scanned PDF Support (100% Client-Side) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
@@ -105,83 +98,453 @@
     }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <!-- Deterministic Bank Reconciliation Engine -->
+  <!-- Deterministic Bank Reconciliation Engine (Unchanged) -->
   <script src="brs-engine.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
 
   <!-- Top Navigation -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 text-emerald-400 flex items-center justify-center font-extrabold text-sm shadow-sm">
           ER
         </div>
         <div>
-          <span class="font-bold text-slate-900 text-lg leading-none block">Excel Ready</span>
-          <span class="text-[11px] font-medium text-slate-500 tracking-wide uppercase">by CA Ready</span>
+          <span class="font-bold text-slate-900 text-base sm:text-lg leading-none block">Excel Ready</span>
+          <span class="text-[10px] font-semibold text-slate-500 tracking-wide uppercase">Finance Automation</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="#workspace" class="hover:text-brand-600 transition">AI Helper</a>
-        <a href="#templates" class="hover:text-brand-600 transition">Template Store</a>
-        <a href="#custom-automation" class="hover:text-brand-600 transition">Custom Automation</a>
-        <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-5 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
+        <a href="#home" class="hover:text-slate-900 transition">Home</a>
+        <a href="#bank-reconciliation" class="text-brand-700 font-semibold hover:text-brand-600 transition">Bank Reconciliation</a>
+        <a href="#automation-modules" class="hover:text-slate-900 transition">GST Reconciliation</a>
+        <a href="#automation-modules" class="hover:text-slate-900 transition">Ledger Scrutiny</a>
+        <a href="#automation-modules" class="hover:text-slate-900 transition">MIS Automation</a>
+        <a href="#automation-modules" class="hover:text-slate-900 transition">Audit Tools</a>
+        <a href="#templates" class="hover:text-slate-900 transition">Templates</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <span id="quota-badge" class="text-xs font-semibold bg-emerald-50 text-brand-700 border border-emerald-200 px-3 py-1.5 rounded-full">
-          5/5 Free Today
-        </span>
-        <a href="#templates" class="hidden sm:inline-flex items-center text-xs font-semibold bg-slate-900 text-white px-3.5 py-2 rounded-lg hover:bg-slate-800 transition">
-          Pro Templates
+      <div class="flex items-center gap-2.5">
+        <a href="#bank-reconciliation" class="hidden sm:inline-flex items-center text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition">
+          Launch BRS Tool
         </a>
+        <button type="button" id="mobile-menu-btn" onclick="document.getElementById('mobile-nav').classList.toggle('hidden')" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Toggle menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#home" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5">Home</a>
+      <a href="#bank-reconciliation" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 text-brand-700 font-semibold">Bank Reconciliation</a>
+      <a href="#automation-modules" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5">GST Reconciliation <span class="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded ml-1">Coming Soon</span></a>
+      <a href="#automation-modules" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5">Ledger Scrutiny <span class="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded ml-1">Coming Soon</span></a>
+      <a href="#automation-modules" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5">MIS Automation <span class="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded ml-1">Coming Soon</span></a>
+      <a href="#automation-modules" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5">Audit Tools <span class="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded ml-1">Coming Soon</span></a>
+      <a href="#templates" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5">Templates</a>
     </div>
   </header>
 
   <main>
-    <!-- Compact Hero + Interactive Workspace Above the Fold -->
-    <section id="workspace" class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-12">
-      <!-- Compact Heading & Privacy Badge -->
-      <div class="text-center mb-5">
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          AI Excel Helper for <span class="text-brand-600">Indian CAs, Finance Teams &amp; SMEs</span>
+    <!-- Hero Section -->
+    <section id="home" class="bg-white border-b border-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
+        <div class="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5">
+          <span>Excel Ready</span>
+          <span class="text-slate-300">·</span>
+          <span class="text-brand-700">Automate Finance. Simplify Accounting. Save Hours.</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          Finance &amp; Accounting Automation, <span class="text-brand-600">Made Simple.</span>
         </h1>
-        <div class="mt-2.5 inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-[13px] px-3.5 py-1.5 rounded-full shadow-sm">
-          <svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          <span><strong>Privacy-First:</strong> Your Excel file is parsed locally in your browser. Only column headers and 3 sample rows are ever used to write formulas—your financial data never leaves your device.</span>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          Automate reconciliations, accounting checks and financial reporting with practical tools designed for finance professionals.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#automation-modules" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-brand-600 text-white font-semibold text-sm px-7 py-3.5 rounded-xl shadow-sm transition">
+            <span>Explore Automation Tools</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#templates" class="w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm px-7 py-3.5 rounded-xl transition">
+            Explore Templates
+          </a>
+        </div>
+
+        <div class="mt-10 pt-8 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-600 max-w-3xl mx-auto">
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-brand-600 font-bold">✓</span>
+            <span>Built for Indian CA Firms &amp; Finance Teams</span>
+          </div>
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-brand-600 font-bold">✓</span>
+            <span>Deterministic Matching &amp; BRS Math</span>
+          </div>
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-brand-600 font-bold">✓</span>
+            <span>Browser-Local Privacy for Client Files</span>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Main 4-Tab Workspace Card -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/60 overflow-hidden">
-        <!-- Tab Bar -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 border-b border-slate-200 bg-slate-50/80" role="tablist">
-          <button type="button" data-tab="generate" class="tab-btn active-tab py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-brand-600 bg-white text-brand-700 flex items-center justify-center gap-1.5 transition">
-            <span>⚡</span> <span>Formula Generator</span>
-          </button>
-          <button type="button" data-tab="explain" class="tab-btn py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
-            <span>🛠️</span> <span>Explainer &amp; Debugger</span>
-          </button>
-          <button type="button" data-tab="inspect" class="tab-btn py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
-            <span>📂</span> <span>Sheet Inspector</span>
-          </button>
-          <button type="button" data-tab="automation" class="tab-btn py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
-            <span>🤖</span> <span>VBA &amp; Power Query</span>
-          </button>
-          <button type="button" data-tab="brs" class="tab-btn py-3.5 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
-            <span>🏦</span> <span>Bank Recon (BRS)</span>
-          </button>
+    <!-- Automation Modules Grid -->
+    <section id="automation-modules" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Platform Roadmap</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Automation Modules</h2>
+          <p class="text-sm text-slate-600 mt-1.5">Focused workflows for reconciliation, compliance, scrutiny, reporting, and audit.</p>
+        </div>
+        <span class="text-xs text-slate-500 font-medium">1 module live · 4 modules in development</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Module 1: Bank Reconciliation (LIVE) -->
+        <div class="bg-white rounded-2xl border-2 border-brand-500/70 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-brand-700 flex items-center justify-center font-bold text-lg">🏦</div>
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Available Now</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Bank Reconciliation</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Deterministic matching of Bank Books with Bank Statements across Excel, CSV, digital PDF, and scanned PDF (OCR) with editable preview, running-balance checks, and 7-sheet BRS export.
+            </p>
+          </div>
+          <div class="mt-6">
+            <a href="#bank-reconciliation" class="w-full inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition">
+              <span>Open Bank Reconciliation</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+          </div>
         </div>
 
-        <!-- Tab Panels Container -->
-        <div class="p-5 sm:p-7">
+        <!-- Module 2: GST Reconciliation (Coming Soon) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between opacity-95">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-lg">🧾</div>
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Coming Soon</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">GST Reconciliation</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Automated GSTR-2B vs. Purchase Register matching, supplier-wise ITC variance tracking, and exception reports. *(Ready-to-use Excel kit available in Templates below.)*
+            </p>
+          </div>
+          <div class="mt-6">
+            <button type="button" disabled class="w-full text-sm font-semibold bg-slate-100 text-slate-400 px-4 py-2.5 rounded-xl cursor-not-allowed">
+              Coming Soon
+            </button>
+          </div>
+        </div>
 
-          <!-- TAB 1: Formula Generator -->
+        <!-- Module 3: Ledger Scrutiny (Coming Soon) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between opacity-95">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-lg">🔍</div>
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Coming Soon</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Ledger Scrutiny</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Systematic checks for duplicate vouchers, round-sum entries, weekend postings, negative cash balances, and ledger classification anomalies.
+            </p>
+          </div>
+          <div class="mt-6">
+            <button type="button" disabled class="w-full text-sm font-semibold bg-slate-100 text-slate-400 px-4 py-2.5 rounded-xl cursor-not-allowed">
+              Coming Soon
+            </button>
+          </div>
+        </div>
+
+        <!-- Module 4: MIS Automation (Coming Soon) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between opacity-95">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-lg">📊</div>
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Coming Soon</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">MIS Automation</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Standardized monthly financial packs, cash flow tracking, debtor/creditor ageing summaries, and management variance schedules.
+            </p>
+          </div>
+          <div class="mt-6">
+            <button type="button" disabled class="w-full text-sm font-semibold bg-slate-100 text-slate-400 px-4 py-2.5 rounded-xl cursor-not-allowed">
+              Coming Soon
+            </button>
+          </div>
+        </div>
+
+        <!-- Module 5: Audit Automation (Coming Soon) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between opacity-95">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-lg">📋</div>
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">Coming Soon</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Audit Automation</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Structured statutory and tax audit sampling, vouching schedules, analytical review checks, and exportable working papers.
+            </p>
+          </div>
+          <div class="mt-6">
+            <button type="button" disabled class="w-full text-sm font-semibold bg-slate-100 text-slate-400 px-4 py-2.5 rounded-xl cursor-not-allowed">
+              Coming Soon
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Live Workspace: Bank Reconciliation (BRS) -->
+    <section id="bank-reconciliation" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-200/50 overflow-hidden">
+        <div class="bg-slate-900 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Live Module · Phase 1 &amp; Phase 2 Verified</span>
+            <h2 class="text-lg sm:text-xl font-bold mt-0.5">Bank Reconciliation Automation (BRS)</h2>
+          </div>
+          <span class="text-xs bg-slate-800 border border-slate-700 text-slate-200 px-3 py-1 rounded-full">Runs 100% Locally in Browser</span>
+        </div>
+
+        <div class="p-5 sm:p-7">
+          <!-- TAB 5: Bank Reconciliation Automation (Excel, CSV, Digital PDF & Scanned PDF) -->
+          <div id="panel-brs" class="block">
+            <div class="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2">
+              <span class="font-bold">🔒 100% Deterministic &amp; Private:</span>
+              <span>Bank Reconciliation runs locally in your browser using exact arithmetic—no financial data is sent to any AI API or stored on a server. Supports <strong>.xlsx, .csv, digital .pdf, and scanned .pdf (OCR)</strong>.</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Bank Book Upload -->
+              <div class="border-2 border-dashed border-slate-300 hover:border-brand-500 rounded-xl p-4 bg-slate-50/70">
+                <p class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">1. Company Bank Book / Cash Book</p>
+                <p class="text-[11px] text-slate-500 mb-2">Upload .xlsx, .csv, or .pdf (Tally/Zoho export)</p>
+                <input type="file" id="brs-book-file" accept=".xlsx,.xls,.csv,.pdf" onchange="brsHandleUpload('book', event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-brand-600" />
+                <div id="brs-book-status" class="mt-2 text-xs text-slate-500"></div>
+                <div id="brs-book-map" class="hidden mt-3 grid grid-cols-2 gap-2 text-[11px]"></div>
+              </div>
+
+              <!-- Bank Statement Upload -->
+              <div class="border-2 border-dashed border-slate-300 hover:border-brand-500 rounded-xl p-4 bg-slate-50/70">
+                <p class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">2. Bank Statement</p>
+                <p class="text-[11px] text-slate-500 mb-2">Upload .xlsx, .csv, digital .pdf, or scanned .pdf</p>
+                <input type="file" id="brs-bank-file" accept=".xlsx,.xls,.csv,.pdf" onchange="brsHandleUpload('bank', event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-brand-600" />
+                <div id="brs-bank-status" class="mt-2 text-xs text-slate-500"></div>
+                <div id="brs-bank-map" class="hidden mt-3 grid grid-cols-2 gap-2 text-[11px]"></div>
+              </div>
+            </div>
+
+            <!-- PDF Verification Preview Notice -->
+            <div id="brs-preview-container" class="hidden mt-4"></div>
+
+            <!-- Reconciliation Controls -->
+            <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Opening Bal. Books (₹)</label>
+                <input type="number" id="brs-open-book" value="0" step="0.01" class="w-full text-sm rounded-lg border border-slate-300 px-3 py-1.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Opening Bal. Bank (₹)</label>
+                <input type="number" id="brs-open-bank" value="0" step="0.01" class="w-full text-sm rounded-lg border border-slate-300 px-3 py-1.5 bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Date Tolerance</label>
+                <select id="brs-date-tol" class="w-full text-sm rounded-lg border border-slate-300 px-3 py-1.5 bg-white">
+                  <option value="1">1 Day</option>
+                  <option value="3" selected>3 Days</option>
+                  <option value="7">7 Days</option>
+                </select>
+              </div>
+              <button type="button" onclick="brsRunReconciliation()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-4 py-2 rounded-xl shadow-sm transition">
+                Run Reconciliation
+              </button>
+            </div>
+
+            <div id="brs-progress" class="hidden mt-3 text-xs font-semibold text-brand-700 bg-emerald-50 px-3 py-2 rounded-lg"></div>
+            <div id="brs-dashboard" class="hidden mt-5 space-y-5"></div>
+          </div>
+
+          <!-- Shared Loading Skeleton -->
+          <div id="loading-area" class="hidden mt-6 p-5 rounded-xl bg-slate-50 border border-slate-200 animate-pulse">
+            <div class="h-4 bg-slate-200 rounded w-1/4 mb-3"></div>
+            <div class="h-12 bg-slate-200 rounded-lg w-full mb-4"></div>
+            <div class="h-3 bg-slate-200 rounded w-3/4 mb-2"></div>
+            <div class="h-3 bg-slate-200 rounded w-1/2"></div>
+          </div>
+
+          <!-- Shared Error Banner -->
+          <div id="error-area" class="hidden mt-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2.5">
+            <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="error-message">Something went wrong.</span>
+          </div>
+
+          <!-- Shared Result Display Area -->
+          <div id="result-area" class="hidden mt-6 pt-6 border-t border-slate-200"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ready-to-Use Excel Template Store -->
+    <section id="templates" class="bg-white border-t border-slate-200 py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-emerald-50 px-3 py-1 rounded-full">One-Time Purchase · Ready-to-Use Workbooks</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Finance &amp; Compliance Template Store</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">Structured Excel workbooks built for Indian compliance, reconciliation, and SME reporting.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <span class="inline-block text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-3">BESTSELLER</span>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">GST 2B vs. Purchase Register Reconciliation Kit</h3>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Fuzzy GSTIN &amp; Invoice No. match</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Auto ±₹1 rounding tolerance</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Eligible / Blocked ITC summary</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-2xl font-extrabold text-slate-900">₹199</span>
+              <a href="https://razorpay.me/your-link-gst2b" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <span class="inline-block text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full mb-3">COMPLIANCE</span>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">TDS Deduction, Due Date &amp; Interest Calculator</h3>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Sec 194C, 194J, 194H, 194I, 194Q</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Auto 1% / 1.5% late interest math</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Quarterly Form 26Q prep sheet</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-2xl font-extrabold text-slate-900">₹299</span>
+              <a href="https://razorpay.me/your-link-tds" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <span class="inline-block text-[11px] font-bold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full mb-3">POWER QUERY</span>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">Automated Bank Statement Cleaner &amp; Categorizer</h3>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Auto-split Debit/Credit &amp; dates</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Keyword-based ledger tagging</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Ready for Tally import mapping</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-2xl font-extrabold text-slate-900">₹399</span>
+              <a href="https://razorpay.me/your-link-bank" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition">
+            <div>
+              <span class="inline-block text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full mb-3">CFO DASHBOARD</span>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">SME Cash Flow &amp; Working Capital MIS Dashboard</h3>
+              <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> 12-month cash runway forecast</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Debtor &amp; Creditor ageing charts</li>
+                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Board-ready printable summary</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-2xl font-extrabold text-slate-900">₹499</span>
+              <a href="https://razorpay.me/your-link-mis" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Automation Banner -->
+    <section id="custom-automation" class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+      <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+        <div class="max-w-xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Custom Finance Automation</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-2 leading-snug">
+            Need this entire workflow automated for your CA firm or business?
+          </h2>
+          <p class="text-slate-300 text-sm mt-2">
+            Custom Excel, Power Query &amp; MIS setups starting at <strong class="text-white">₹5,000</strong>. Delivered in 3–5 business days with a walkthrough video.
+          </p>
+        </div>
+        <a href="https://wa.me/919999999999?text=Hi%20Excel%20Ready%2C%20I%20want%20to%20automate%20an%20accounting%20workflow%20for%20my%20firm%2Fbusiness." target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl transition">
+          <span>Book on WhatsApp</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 text-center mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="group bg-white border border-slate-200 rounded-xl p-4">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer">
+            <span>Is my client financial data safe in Bank Reconciliation?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+            Yes. Bank Reconciliation runs locally inside your browser using deterministic arithmetic. Uploaded Excel, CSV, and PDF files are not sent to any third-party AI API or stored on a server.
+          </p>
+        </details>
+
+        <details class="group bg-white border border-slate-200 rounded-xl p-4">
+          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer">
+            <span>Which Indian bank statement formats are supported?</span>
+            <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+            Bank Reconciliation supports <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">.xlsx</code>, <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">.csv</code>, digital PDFs, and scanned PDFs (via OCR) for HDFC, ICICI, SBI, Axis Bank, Kotak, and generic Indian layouts with manual column mapping and running-balance validation.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Secondary Retained Utilities (Collapsed by default so legacy AI tools never dominate homepage) -->
+    <section id="utilities" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+      <details class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+        <summary class="px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Additional Excel Utilities (Legacy / Optional)</span>
+            <p class="text-xs text-slate-500 mt-0.5">Formula Generator, Explainer &amp; Debugger, Sheet Inspector, and VBA/Power Query helpers retained for convenience.</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span id="quota-badge" class="text-[11px] font-semibold bg-emerald-50 text-brand-700 border border-emerald-200 px-2.5 py-1 rounded-full">
+              5/5 Free Today
+            </span>
+            <span class="text-slate-400 text-sm">▼</span>
+          </div>
+        </summary>
+
+        <div class="border-t border-slate-200">
+          <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 bg-slate-50/80" role="tablist">
+            <button type="button" data-tab="generate" class="tab-btn active-tab py-3 px-3 text-xs font-semibold border-b-2 border-brand-600 bg-white text-brand-700 transition">Formula Generator</button>
+            <button type="button" data-tab="explain" class="tab-btn py-3 px-3 text-xs font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">Explainer &amp; Debugger</button>
+            <button type="button" data-tab="inspect" class="tab-btn py-3 px-3 text-xs font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">Sheet Inspector</button>
+            <button type="button" data-tab="automation" class="tab-btn py-3 px-3 text-xs font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">VBA &amp; Power Query</button>
+          </div>
+
+          <div class="p-5 sm:p-6">
+            <!-- TAB 1: Formula Generator -->
           <div id="panel-generate" class="tab-panel">
             <div class="mb-3 flex flex-wrap gap-2 items-center">
               <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Quick Try:</span>
@@ -308,247 +671,37 @@
               </button>
             </div>
           </div>
-
-
-          <!-- TAB 5: Bank Reconciliation Automation (Excel, CSV, Digital PDF & Scanned PDF) -->
-          <div id="panel-brs" class="tab-panel hidden">
-            <div class="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2">
-              <span class="font-bold">🔒 100% Deterministic &amp; Private:</span>
-              <span>Bank Reconciliation runs locally in your browser using exact arithmetic—no financial data is sent to any AI API or stored on a server. Supports <strong>.xlsx, .csv, digital .pdf, and scanned .pdf (OCR)</strong>.</span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <!-- Bank Book Upload -->
-              <div class="border-2 border-dashed border-slate-300 hover:border-brand-500 rounded-xl p-4 bg-slate-50/70">
-                <p class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">1. Company Bank Book / Cash Book</p>
-                <p class="text-[11px] text-slate-500 mb-2">Upload .xlsx, .csv, or .pdf (Tally/Zoho export)</p>
-                <input type="file" id="brs-book-file" accept=".xlsx,.xls,.csv,.pdf" onchange="brsHandleUpload('book', event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-brand-600" />
-                <div id="brs-book-status" class="mt-2 text-xs text-slate-500"></div>
-                <div id="brs-book-map" class="hidden mt-3 grid grid-cols-2 gap-2 text-[11px]"></div>
-              </div>
-
-              <!-- Bank Statement Upload -->
-              <div class="border-2 border-dashed border-slate-300 hover:border-brand-500 rounded-xl p-4 bg-slate-50/70">
-                <p class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">2. Bank Statement</p>
-                <p class="text-[11px] text-slate-500 mb-2">Upload .xlsx, .csv, digital .pdf, or scanned .pdf</p>
-                <input type="file" id="brs-bank-file" accept=".xlsx,.xls,.csv,.pdf" onchange="brsHandleUpload('bank', event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-brand-600" />
-                <div id="brs-bank-status" class="mt-2 text-xs text-slate-500"></div>
-                <div id="brs-bank-map" class="hidden mt-3 grid grid-cols-2 gap-2 text-[11px]"></div>
-              </div>
-            </div>
-
-            <!-- PDF Verification Preview Notice -->
-            <div id="brs-preview-container" class="hidden mt-4"></div>
-
-            <!-- Reconciliation Controls -->
-            <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Opening Bal. Books (₹)</label>
-                <input type="number" id="brs-open-book" value="0" step="0.01" class="w-full text-sm rounded-lg border border-slate-300 px-3 py-1.5 bg-white" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Opening Bal. Bank (₹)</label>
-                <input type="number" id="brs-open-bank" value="0" step="0.01" class="w-full text-sm rounded-lg border border-slate-300 px-3 py-1.5 bg-white" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Date Tolerance</label>
-                <select id="brs-date-tol" class="w-full text-sm rounded-lg border border-slate-300 px-3 py-1.5 bg-white">
-                  <option value="1">1 Day</option>
-                  <option value="3" selected>3 Days</option>
-                  <option value="7">7 Days</option>
-                </select>
-              </div>
-              <button type="button" onclick="brsRunReconciliation()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-4 py-2 rounded-xl shadow-sm transition">
-                Run Reconciliation
-              </button>
-            </div>
-
-            <div id="brs-progress" class="hidden mt-3 text-xs font-semibold text-brand-700 bg-emerald-50 px-3 py-2 rounded-lg"></div>
-            <div id="brs-dashboard" class="hidden mt-5 space-y-5"></div>
-          </div>
-
-          <!-- Shared Loading Skeleton -->
-          <div id="loading-area" class="hidden mt-6 p-5 rounded-xl bg-slate-50 border border-slate-200 animate-pulse">
-            <div class="h-4 bg-slate-200 rounded w-1/4 mb-3"></div>
-            <div class="h-12 bg-slate-200 rounded-lg w-full mb-4"></div>
-            <div class="h-3 bg-slate-200 rounded w-3/4 mb-2"></div>
-            <div class="h-3 bg-slate-200 rounded w-1/2"></div>
-          </div>
-
-          <!-- Shared Error Banner -->
-          <div id="error-area" class="hidden mt-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2.5">
-            <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span id="error-message">Something went wrong.</span>
-          </div>
-
-          <!-- Shared Result Display Area -->
-          <div id="result-area" class="hidden mt-6 pt-6 border-t border-slate-200"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Monetization Section 1: Ready-to-Use Excel Template Store -->
-    <section id="templates" class="bg-white border-t border-slate-200 py-14">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-emerald-50 px-3 py-1 rounded-full">One-Time Purchase • Lifetime Updates</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Ready-to-Use Excel Template Store</h2>
-          <p class="text-slate-600 text-sm sm:text-base mt-2">Skip building formulas from scratch. Battle-tested, plug-and-play Excel workbooks built by CAs for Indian compliance &amp; MIS.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Card 1 -->
-          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-lg transition">
-            <div>
-              <span class="inline-block text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-3">BESTSELLER</span>
-              <h3 class="font-bold text-slate-900 text-base leading-snug">GST 2B vs. Purchase Register Reconciliation Kit</h3>
-              <ul class="mt-4 space-y-2 text-xs text-slate-600">
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Fuzzy GSTIN &amp; Invoice No. match</li>
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Auto ±₹1 rounding tolerance</li>
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Eligible / Blocked ITC summary</li>
-              </ul>
-            </div>
-            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-              <span class="text-2xl font-extrabold text-slate-900">₹199</span>
-              <a href="https://razorpay.me/your-link-gst2b" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
-            </div>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-lg transition">
-            <div>
-              <span class="inline-block text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full mb-3">COMPLIANCE</span>
-              <h3 class="font-bold text-slate-900 text-base leading-snug">TDS Deduction, Due Date &amp; Interest Calculator</h3>
-              <ul class="mt-4 space-y-2 text-xs text-slate-600">
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Sec 194C, 194J, 194H, 194I, 194Q</li>
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Auto 1% / 1.5% late interest math</li>
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Quarterly Form 26Q prep sheet</li>
-              </ul>
-            </div>
-            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-              <span class="text-2xl font-extrabold text-slate-900">₹299</span>
-              <a href="https://razorpay.me/your-link-tds" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
-            </div>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-lg transition">
-            <div>
-              <span class="inline-block text-[11px] font-bold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full mb-3">POWER QUERY</span>
-              <h3 class="font-bold text-slate-900 text-base leading-snug">Automated Bank Statement Cleaner &amp; Categorizer</h3>
-              <ul class="mt-4 space-y-2 text-xs text-slate-600">
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Auto-split Debit/Credit &amp; dates</li>
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Keyword-based ledger tagging</li>
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Ready for Tally import mapping</li>
-              </ul>
-            </div>
-            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-              <span class="text-2xl font-extrabold text-slate-900">₹399</span>
-              <a href="https://razorpay.me/your-link-bank" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
-            </div>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:shadow-lg transition">
-            <div>
-              <span class="inline-block text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full mb-3">CFO DASHBOARD</span>
-              <h3 class="font-bold text-slate-900 text-base leading-snug">SME Cash Flow &amp; Working Capital MIS Dashboard</h3>
-              <ul class="mt-4 space-y-2 text-xs text-slate-600">
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> 12-month cash runway forecast</li>
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Debtor &amp; Creditor ageing charts</li>
-                <li class="flex items-start gap-2"><span class="text-brand-600 font-bold">✓</span> Board-ready printable summary</li>
-              </ul>
-            </div>
-            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
-              <span class="text-2xl font-extrabold text-slate-900">₹499</span>
-              <a href="https://razorpay.me/your-link-mis" target="_blank" rel="noopener" class="text-xs font-semibold bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-lg transition">Buy Now</a>
-            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Monetization Section 2: Done-For-You Automation Banner -->
-    <section id="custom-automation" class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-      <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
-        <div class="max-w-xl">
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Productized Done-For-You Service</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold mt-2 leading-snug">
-            Need this entire workflow automated for your CA firm or business?
-          </h2>
-          <p class="text-slate-300 text-sm mt-2">
-            Custom Excel, Power Query &amp; MIS setups starting at <strong class="text-white">₹5,000</strong>. Delivered in 3–5 business days with a walkthrough video.
-          </p>
-        </div>
-        <a href="https://wa.me/919999999999?text=Hi%20CA%20Ready%2C%20I%20want%20to%20automate%20an%20Excel%20workflow%20for%20my%20firm%2Fbusiness." target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl transition">
-          <span>Book on WhatsApp</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <!-- SEO & Trust Footer / FAQ Accordion -->
-    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 text-center mb-6">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-        <details class="group bg-white border border-slate-200 rounded-xl p-4">
-          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer">
-            <span>Is my client Excel file safe to inspect?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
-          </summary>
-          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
-            Yes. Your <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">.xlsx</code> or <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">.csv</code> file is parsed 100% locally in your web browser using SheetJS. Only column headers and 3 sample rows are sent to our AI endpoint to write exact column-letter formulas—your full financial ledger never leaves your device.
-          </p>
-        </details>
-
-        <details class="group bg-white border border-slate-200 rounded-xl p-4">
-          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer">
-            <span>Does this work for Excel 2016 and Excel 365?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
-          </summary>
-          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
-            Yes! Every formula output automatically includes both the modern Excel 365 Dynamic Array formula (e.g., <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">XLOOKUP</code>, <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">FILTER</code>) and a compatible Legacy Fallback formula for Excel 2016 and 2019 (e.g., <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">INDEX/MATCH</code>, <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">SUMIFS</code>).
-          </p>
-        </details>
-
-        <details class="group bg-white border border-slate-200 rounded-xl p-4">
-          <summary class="flex items-center justify-between font-semibold text-sm text-slate-900 cursor-pointer">
-            <span>Can it fix #N/A in VLOOKUP / XLOOKUP?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition">▼</span>
-          </summary>
-          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
-            Absolutely. Open the <strong>Explainer &amp; Debugger</strong> tab, paste your formula, and choose <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">#N/A</code>. Excel Ready spots common Tally/GST export issues like trailing spaces, text-formatted numbers, or mismatched lookup arrays, and returns a clean fixed formula.
-          </p>
-        </details>
-      </div>
+      </details>
     </section>
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-8 text-center text-xs text-slate-500">
     <div class="max-w-6xl mx-auto px-4">
-      <p class="font-semibold text-slate-700">Excel Ready by CA Ready</p>
-      <p class="mt-1">Built for Chartered Accountants, finance teams &amp; SME owners across India.</p>
-      <p class="mt-3 text-slate-400">© 2027 CA Ready. All rights reserved.</p>
+      <p class="font-semibold text-slate-800">Excel Ready</p>
+      <p class="mt-1">Finance &amp; Accounting Automation Platform · Automate Finance. Simplify Accounting. Save Hours.</p>
+      <p class="mt-3 text-slate-400">© 2027 Excel Ready. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Upgrade / Daily Limit Modal -->
+  <!-- Upgrade / Daily Limit Modal (Retained for Secondary Utilities) -->
   <div id="upgrade-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between mb-3">
         <span class="text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Daily Free Limit Reached</span>
         <button type="button" onclick="closeUpgradeModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">&times;</button>
       </div>
-      <h3 class="text-xl font-extrabold text-slate-900">You've used all 5 free AI generations today!</h3>
+      <h3 class="text-xl font-extrabold text-slate-900">You've used all 5 free utility generations today</h3>
       <p class="text-sm text-slate-600 mt-2">
-        Your free quota resets automatically tomorrow. Need to finish your audit or GST work right now?
+        Your quota resets tomorrow. Bank Reconciliation remains unlimited and completely local.
       </p>
       <div class="mt-5 space-y-2.5">
         <a href="#templates" onclick="closeUpgradeModal()" class="block w-full text-center bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm py-3 rounded-xl transition">
-          Grab the Template Bundle (Starting ₹199)
+          Explore Templates (Starting ₹199)
         </a>
         <button type="button" onclick="closeUpgradeModal()" class="block w-full text-center bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm py-2.5 rounded-xl transition">
-          Try Again Tomorrow
+          Close
         </button>
       </div>
     </div>
@@ -950,6 +1103,7 @@
           (parsed.warnings.length ? `<div class="mt-1 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded p-1.5">${escapeHtml(parsed.warnings.join(' '))}</div>` : '');
 
         brsRenderMapper(type);
+        if (parsed.sourceType.startsWith("pdf")) brsRenderEditablePreview(type);
         progEl.classList.add('hidden');
       } catch (err) {
         statusEl.innerHTML = `<span class="text-rose-600 font-semibold">${escapeHtml(err.message)}</span>`;
@@ -957,13 +1111,101 @@
       }
     }
 
+    
+    // Phase 2: Editable Transaction Preview Table before Reconciliation
+    function brsRenderEditablePreview(type) {
+      const container = document.getElementById('brs-preview-container');
+      const data = brsState[type];
+      if (!data || !container) return;
+
+      const label = type === 'book' ? 'Bank Book' : 'Bank Statement';
+      const issues = data.balanceIssues || [];
+      const uncertainCount = data.rows.filter(r => r.uncertain || r.balanceMismatch).length;
+
+      container.innerHTML = `
+        <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+          <div class="bg-slate-100 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200">
+            <div class="text-xs font-bold text-slate-800">
+              ${escapeHtml(label)} Preview (${data.rows.length} rows)
+              ${data.bankProfile ? `<span class="ml-1.5 text-[10px] font-semibold bg-white border border-slate-300 px-2 py-0.5 rounded-full">${escapeHtml(data.bankProfile)}</span>` : ''}
+              ${uncertainCount ? `<span class="ml-1.5 text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">⚠️ ${uncertainCount} flagged</span>` : `<span class="ml-1.5 text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">✓ Balance Verified</span>`}
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="brsRevalidateBalances('${type}')" class="text-[11px] font-semibold bg-white border border-slate-300 hover:bg-slate-50 px-2.5 py-1 rounded">Re-check Balances</button>
+              <button type="button" onclick="brsConfirmExtracted('${type}')" class="text-[11px] font-semibold bg-brand-600 hover:bg-brand-700 text-white px-2.5 py-1 rounded">Confirm Data ✓</button>
+            </div>
+          </div>
+          ${issues.length ? `<div class="bg-rose-50 text-rose-800 text-[11px] px-3.5 py-2 border-b border-rose-200"><strong>Running Balance Discrepancies:</strong> ${issues.slice(0, 3).map(i => `Page ${i.page} (${escapeHtml(i.date)}): Expected ₹${i.expected}, Got ₹${i.actual} (Diff ₹${i.diff})`).join(' | ')}</div>` : ''}
+          <div class="overflow-x-auto max-h-64">
+            <table class="min-w-full text-[11px] divide-y divide-slate-200">
+              <thead class="bg-slate-50 sticky top-0">
+                <tr>
+                  <th class="p-1.5 text-left">Pg</th>
+                  <th class="p-1.5 text-left">Date</th>
+                  <th class="p-1.5 text-left">Narration</th>
+                  <th class="p-1.5 text-right">Withdrawal/Dr</th>
+                  <th class="p-1.5 text-right">Deposit/Cr</th>
+                  <th class="p-1.5 text-right">Balance</th>
+                  <th class="p-1.5 text-left">Ref/UTR</th>
+                  <th class="p-1.5 text-center">Del</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${data.rows.map((r, idx) => `
+                  <tr class="${r.balanceMismatch ? 'bg-rose-50' : r.uncertain ? 'bg-amber-50' : ''}">
+                    <td class="p-1 text-slate-400 font-mono">${r.page || 1}</td>
+                    <td class="p-1"><input value="${escapeHtml(r.cells[0] || '')}" onchange="brsEditCell('${type}',${idx},0,this.value)" class="w-20 border rounded px-1 py-0.5 font-mono text-[10px]" /></td>
+                    <td class="p-1"><input value="${escapeHtml(r.cells[1] || '')}" onchange="brsEditCell('${type}',${idx},1,this.value)" class="w-44 border rounded px-1 py-0.5 text-[10px]" /></td>
+                    <td class="p-1"><input value="${escapeHtml(r.cells[2] || '')}" onchange="brsEditCell('${type}',${idx},2,this.value)" class="w-20 border rounded px-1 py-0.5 text-right font-mono text-[10px]" /></td>
+                    <td class="p-1"><input value="${escapeHtml(r.cells[3] || '')}" onchange="brsEditCell('${type}',${idx},3,this.value)" class="w-20 border rounded px-1 py-0.5 text-right font-mono text-[10px]" /></td>
+                    <td class="p-1"><input value="${escapeHtml(r.cells[4] || '')}" onchange="brsEditCell('${type}',${idx},4,this.value)" class="w-20 border rounded px-1 py-0.5 text-right font-mono text-[10px]" /></td>
+                    <td class="p-1"><input value="${escapeHtml(r.cells[5] || '')}" onchange="brsEditCell('${type}',${idx},5,this.value)" class="w-24 border rounded px-1 py-0.5 font-mono text-[10px]" /></td>
+                    <td class="p-1 text-center"><button type="button" onclick="brsDeleteRow('${type}',${idx})" class="text-rose-600 font-bold hover:underline">×</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      container.classList.remove('hidden');
+    }
+
+    function brsEditCell(type, rowIdx, colIdx, val) {
+      if (!brsState[type] || !brsState[type].rows[rowIdx]) return;
+      brsState[type].rows[rowIdx].cells[colIdx] = val;
+      brsState[type].rows[rowIdx].uncertain = false;
+      brsState[type].confirmed = false;
+    }
+
+    function brsDeleteRow(type, rowIdx) {
+      if (!brsState[type]) return;
+      brsState[type].rows.splice(rowIdx, 1);
+      brsState[type].confirmed = false;
+      brsRevalidateBalances(type);
+    }
+
+    function brsRevalidateBalances(type) {
+      const data = brsState[type];
+      if (!data) return;
+      data.balanceIssues = window.BRSEngine.validateRunningBalances(data.rows, data.openingBalance);
+      brsRenderEditablePreview(type);
+    }
+
+    function brsConfirmExtracted(type) {
+      if (!brsState[type]) return;
+      brsState[type].confirmed = true;
+      const statusEl = document.getElementById(`brs-${type}-status`);
+      statusEl.innerHTML += `<div class="mt-1 text-[11px] font-bold text-emerald-700">✓ Extracted data confirmed by user.</div>`;
+    }
+
     function brsRenderMapper(type) {
       const box = document.getElementById(`brs-${type}-map`);
       const data = brsState[type];
       if (!data) return;
       const fields = type === 'book'
-        ? [['date', 'Date'], ['narration', 'Narration'], ['debit', 'Debit'], ['credit', 'Credit'], ['amount', 'Amount'], ['ref', 'Ref/Cheque']]
-        : [['date', 'Date'], ['narration', 'Narration'], ['withdrawal', 'Withdrawal'], ['deposit', 'Deposit'], ['balance', 'Balance'], ['ref', 'UTR/Ref']];
+        ? [['date', 'Date *'], ['narration', 'Narration'], ['debit', 'Debit'], ['credit', 'Credit'], ['amount', 'Amount'], ['drcr', 'Dr/Cr Col'], ['ref', 'Ref/Cheque']]
+        : [['date', 'Date *'], ['narration', 'Narration'], ['withdrawal', 'Withdrawal'], ['deposit', 'Deposit'], ['amount', 'Amount'], ['drcr', 'Dr/Cr Col'], ['balance', 'Balance'], ['ref', 'UTR/Ref']];
 
       const opts = (selected) => `<option value="-1">-- Ignore --</option>` +
         data.headers.map((h, i) => `<option value="${i}" ${i === selected ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('');
@@ -983,6 +1225,11 @@
       if (!brsState.book || !brsState.bank) {
         return showError('Please upload both Bank Book and Bank Statement files first.');
       }
+      const vBook = window.BRSEngine.validateMapping(brsState.book.mapping, 'book');
+      if (!vBook.valid) return showError(vBook.error);
+      const vBank = window.BRSEngine.validateMapping(brsState.bank.mapping, 'bank');
+      if (!vBank.valid) return showError(vBank.error);
+
       hideFeedback();
       const bookTxns = window.BRSEngine.normalizeTransactions(brsState.book.rows, brsState.book.mapping, 'book');
       const bankTxns = window.BRSEngine.normalizeTransactions(brsState.bank.rows, brsState.bank.mapping, 'bank');
@@ -1004,7 +1251,11 @@
     function brsConfirmCandidate(idx) {
       const c = brsState.result.candidates[idx];
       if (!c) return;
-      c.accepted = !c.accepted;
+      const resp = window.BRSEngine.confirmCandidate(brsState.result, c.id, 'User');
+      if (!resp.ok) {
+        showError(resp.error);
+        return;
+      }
       brsRenderDashboard(brsState.result);
     }
 
@@ -1081,5 +1332,6 @@
       el.classList.remove('hidden');
     }
   </script>
+
 </body>
 </html>
