@@ -281,7 +281,8 @@
 
   BRS.extractTransactionsFromLines = function (lines) {
     const dateStartRegex = /^(\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\d{1,2}[\s\-][A-Za-z]{3}[\s\-]\d{2,4}|\d{4}-\d{2}-\d{2})\b/;
-    const amtRegex = /[\(\-]?\d{1,3}(?:,\d{2,3})*(?:\.\d{1,2})?\)?(?:\s?(?:DR|CR))?/gi;
+    // STRICT currency amount regex: requires a decimal part (.XX) so it NEVER grabs UTR/CHQ reference digits
+    const amtRegex = /[\(\-]?\d{1,3}(?:,\d{2,3})*\.\d{2}\)?(?:\s?(?:DR|CR))?|[\(\-]?\d+\.\d{2}\)?(?:\s?(?:DR|CR))?/gi;
     const skipHeaderRegex = /(opening balance|closing balance|page \d+ of|statement of account|brought forward|carried forward|date\s+narration|date\s+particulars)/i;
 
     const extracted = [];
@@ -296,9 +297,15 @@
       if (dm) {
         if (current) extracted.push(current);
         const rest = text.slice(dm[0].length).trim();
-        const nums = (rest.match(amtRegex) || []).filter(x => /\d/.test(x) && (x.includes('.') || x.length >= 2));
 
-        let withdrawal = '', deposit = '', balance = '', ref = '';
+        // Extract standalone UTR/CHQ/REF token cleanly first
+        const refMatch = rest.match(/\b(UTR\d+|CHQ\d+|REF\d+|POSSET\d+|RFD\d+|CHG\d+|INT\d+)\b/i);
+        const ref = refMatch ? refMatch[0].toUpperCase() : '';
+
+        // Match only true decimal currency amounts (e.g., 29,315.07, 0.00, -267,003.36)
+        const nums = rest.match(amtRegex) || [];
+
+        let withdrawal = '', deposit = '', balance = '';
         if (nums.length >= 3) {
           balance = nums[nums.length - 1];
           deposit = nums[nums.length - 2];
@@ -310,13 +317,10 @@
           withdrawal = nums[0];
         }
 
-        const refMatch = rest.match(/\b(UTR[A-Z0-9]+|CHQ\d+|REF[A-Z0-9]+|NEFT[A-Z0-9\/]+|IMPS[A-Z0-9\/]+|RTGS[A-Z0-9\/]+)\b/i);
-        if (refMatch) ref = refMatch[0];
-
-        // Strip trailing amounts from narration
+        // Strip trailing amounts & ref from narration
         let nar = rest;
         if (nums.length) {
-          const firstAmtIdx = nar.lastIndexOf(nums[0]);
+          const firstAmtIdx = nar.indexOf(nums[0]);
           if (firstAmtIdx > 0) nar = nar.slice(0, firstAmtIdx).trim();
         }
 
